@@ -44,7 +44,7 @@ SAMPLE_KEY = ["antibody_id", "ensembl_id", "tissue"]
 
 STAINING_CODE = {"not detected": 0, "low": 1, "medium": 2, "high": 3}
 INTENSITY_CODE = {"negative": 0, "weak": 1, "moderate": 2, "strong": 3}
-QUANTITY_CODE = {"none": 0, "<25%": 1, "25%-75%": 2, "25-75%": 2, "25% - 75%": 2, ">75%": 3}
+QUANTITY_CODE = {"none": 0, "<25%": 1, "75%-25%": 2, "25%-75%": 2, "25-75%": 2, "25% - 75%": 2, ">75%": 3}
 LOCATION_CODE = {"none": 0, "cytoplasmic/membranous": 1, "nuclear": 2, "both": 3}
 
 DATASET_COLUMNS = ["image_id", "antibody_id", "ensembl_id", "gene_name", "tissue", "organ", "patient_id"]

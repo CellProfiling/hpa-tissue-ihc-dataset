@@ -114,3 +114,9 @@ def test_main_carries_split_columns(tmp_path):
     for name in ("ds_cell_annotations.csv", "ds_image_annotations.csv"):
         out = pd.read_csv(tmp_path / name, dtype=str, keep_default_na=False)
         assert {"set", "set_v1", "split_version"} <= set(out.columns) and set(out["split_version"]) == {"v2"}
+
+
+def test_quantity_code_covers_hpa_strings():
+    # HPA writes the middle class as "75%-25%"; it must not fall through to -1 (missing).
+    s = pd.Series(["none", "<25%", "75%-25%", "25%-75%", ">75%", ""])
+    assert A.code(s, A.QUANTITY_CODE).tolist() == [0, 1, 2, 2, 3, -1]
